@@ -12,7 +12,7 @@ MODEL = ROOT / "fashion_mnist_model.h5"
 LABELS = ("T-shirt/top", "Trouser", "Pullover", "Dress", "Coat", "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot")
 PAGES = ("Home", "Predict", "About the model", "Contact")
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def load_classifier():
     try:
         from tensorflow.keras.models import load_model
@@ -152,6 +152,26 @@ def main():
     .stMain .stButton button[kind=primary],.stMain [data-testid=stFormSubmitButton] button{border:1px solid #182f36;background:#ffd264;border-radius:2px;color:#102c38;padding:.4rem 1.5rem}
     .stMain button[kind=primary] p,.stMain [data-testid=stFormSubmitButton] p{color:#102c38}
     .stMain [data-testid=stForm]{background:#f5faf8;border:0;border-left:4px solid #6b989f;border-radius:0}
+    .stMain [data-testid=stFileUploaderDropzone]{background:#082d40;border:1px dashed #6b989f;color:#f2f8f4;border-radius:6px}
+    .stMain [data-testid=stFileUploaderDropzoneInstructions],.stMain [data-testid=stFileUploaderDropzone] small,.stMain [data-testid=stFileUploaderDropzone] span{color:#d7e8eb}
+    .stMain [data-testid=stFileUploaderDropzone] button{background:#0e3f58;border:1px solid #6b989f;color:#f2f8f4}
+    .stMain [data-testid=stFileUploaderDropzone] button:hover{background:#155473;border-color:#ffcf60;color:#ffffff}
+    .stMain [data-testid=stFileChip]{background:#0d3c54;border:1px solid #2d5d73;color:#f2f8f4}
+    .stMain [data-testid=stFileChipName],.stMain [data-testid=stFileChip] small,.stMain [data-testid=stFileChipDeleteBtn] button,.stMain [data-testid=stFileChips]>button{color:#f2f8f4}
+    .stMain [data-testid=stFileChipDeleteBtn] button,.stMain [data-testid=stFileChips]>button{background:transparent;border:0}
+    .stMain [data-testid=stSelectbox] [data-baseweb=select]>div{background:#082d40;border:1px solid #214456;color:#f2f8f4}
+    .stMain [data-testid=stSelectbox] [data-baseweb=select] *{color:#f2f8f4}
+    .stMain [data-testid=stSelectbox] svg{fill:#f2f8f4;color:#f2f8f4}
+    body [data-baseweb=popover] [data-baseweb=menu],body [data-baseweb=popover] [role=listbox]{background:#082d40;border:1px solid #214456;color:#f2f8f4}
+    body [data-baseweb=popover] [role=option]{background:#082d40;color:#f2f8f4}
+    body [data-baseweb=popover] [role=option]:hover,body [data-baseweb=popover] [role=option][aria-selected=true]{background:#124863;color:#ffcf60}
+    .stMain [data-testid=stElementToolbar]{background:#082d40;border:1px solid #214456;border-radius:6px}
+    .stMain [data-testid=stElementToolbarButton]{color:#f2f8f4}
+    .stMain [data-testid=stElementToolbarButton]:hover{background:#124863;color:#ffcf60}
+    .stMain [data-testid=stExpander] details{background:#082d40;border:1px solid #214456;border-radius:6px;color:#f2f8f4}
+    .stMain [data-testid=stExpander] summary,.stMain [data-testid=stExpander] summary p,.stMain [data-testid=stExpander] summary svg{color:#f2f8f4;fill:#f2f8f4}
+    .stMain [data-testid=stExpanderDetails] [data-testid=stCaptionContainer]{color:#d7e8eb}
+    .stMain [role=radiogroup] label p{color:#183b48}
     .stMain [role=progressbar]>div>div{background:#2c787e}
     .metrics{display:flex;flex-wrap:wrap;border-block:1px solid #758f95;margin-top:8px}
     .metrics div{padding:12px 25px 12px 0;flex:auto;color:#375867;font:13px monospace}
