@@ -14,7 +14,10 @@ PAGES = ("Home", "Predict", "About the model", "Contact")
 
 @st.cache_resource
 def load_classifier():
-    from tensorflow.keras.models import load_model
+    try:
+        from tensorflow.keras.models import load_model
+    except ModuleNotFoundError:
+        from keras.models import load_model
     return load_model(MODEL, compile=False)
 
 def prepare(image, background):
@@ -61,7 +64,15 @@ def prediction():
         if not MODEL.is_file():
             st.error("Place fashion_mnist_model.h5 beside app.py to enable prediction.")
             return
-        scores = load_classifier()(np.asarray(small, dtype="float32")[None, :, :, None] / 255, training=False).numpy()[0]
+        try:
+            classifier = load_classifier()
+        except ModuleNotFoundError as exc:
+            st.error(
+                f"Missing Python dependency: `{exc.name}`. "
+                "Verify `requirements.txt` is pushed to GitHub and click **Manage app → Reboot app** on Streamlit Cloud so dependencies reinstall."
+            )
+            return
+        scores = classifier.predict(np.asarray(small, dtype="float32")[None, :, :, None] / 255, verbose=0)[0]
         ranked = np.argsort(scores)[::-1][:3]
         st.subheader(LABELS[ranked[0]])
         for i in ranked:
