@@ -55,7 +55,7 @@ Trained in [cnn.ipynb](cnn.ipynb) using `tensorflow.keras.models.Sequential`:
 ├── app.py                    # Self-contained Streamlit web application
 ├── cnn.ipynb                 # Fashion-MNIST CNN training & evaluation notebook
 ├── fashion_mnist_model.h5    # Trained Keras CNN model
-├── requirement.txt           # Python dependencies
+├── requirements.txt          # Python dependencies
 └── README.md                 # Project documentation
 ```
 
@@ -88,7 +88,7 @@ Trained in [cnn.ipynb](cnn.ipynb) using `tensorflow.keras.models.Sequential`:
 3. Install dependencies:
 
    ```bash
-   pip install -r requirement.txt
+   pip install -r requirements.txt
    ```
 
 ### Run the App
